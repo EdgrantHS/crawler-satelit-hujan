@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------
+# GSMaP crawler settings
+# This file is re-read before every crawl, so you can edit it while
+# the crawler is running (except earth_engine.project, which needs a restart).
+# ---------------------------------------------------------------
+
+earth_engine:
+  project: edgrant-aquarius-test
+
+dataset:
+  collection: JAXA/GPM_L3/GSMaP/v8/operational
+  band: hourlyPrecipRateGC        # gauge-calibrated; or hourlyPrecipRate
+  scale_m: 11132                  # GSMaP native scale (meters)
+
+crawl:
+  interval_hours: 24               # time between the START of each crawl (can be 0.5, 2, ...)
+  date_mode: latest_available     # latest_available = date of the newest image GSMaP has published
+                                  # today            = current UTC date (skipped if no images yet)
+  latest_search_days: 14          # how far back to look for the newest image
+  days_to_fetch: 1                # 1 = only the anchor date; 2 = also the day before, etc.
+                                  # (re-fetching the previous day picks up late-arriving hourly data)
+  nodata: -9999                   # value written when a station has no data
+  retry_attempts: 3               # tries per crawl before giving up until the next interval
+  retry_wait_seconds: 60
+
+paths:                            # relative paths are relative to this file's folder
+  locations_file: location.yaml
+  output_csv: output/gsmap_daily_{start:%Y%m%d_%H%M%S}.csv   # {start} = local date/time the crawler was launched
+                                  # -> one file per run, e.g. gsmap_daily_20261208_114711.csv
+  log_file: output/crawler.log

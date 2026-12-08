@@ -1,0 +1,24 @@
+2026-12-08 11:51:52,202 INFO Crawler started (80 stations)
+2026-12-08 11:51:53,670 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
+2026-12-08 11:51:54,434 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
+2026-12-08 11:51:54,449 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_115148.csv (1 dates in file)
+2026-12-08 11:51:54,449 INFO Next crawl at 2026-12-08 11:52:28
+2026-12-08 11:52:29,816 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
+2026-12-08 11:52:30,622 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
+2026-12-08 11:52:30,639 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_115148.csv (1 dates in file)
+2026-12-08 11:52:30,639 INFO Next crawl at 2026-12-08 11:53:04
+2026-12-08 11:53:04,693 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
+2026-12-08 11:53:06,463 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
+2026-12-08 11:53:06,496 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_115148.csv (1 dates in file)
+2026-12-08 11:53:06,496 INFO Next crawl at 2026-12-08 11:53:40
+2026-12-08 11:53:38,574 INFO Stopped by user
+2026-12-08 13:55:55,697 INFO Crawler started (80 stations)
+2026-12-08 13:55:56,204 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
+2026-12-08 13:55:59,141 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
+2026-12-08 13:55:59,196 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_135552.csv (1 rows in file)
+2026-12-08 13:55:59,196 INFO Next crawl at 2026-12-08 13:56:31
+2026-12-08 13:56:32,106 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
+2026-12-08 13:56:32,899 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
+2026-12-08 13:56:32,925 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_135552.csv (2 rows in file)
+2026-12-08 13:56:32,925 INFO Next crawl at 2026-12-08 13:57:07
+2026-12-08 13:57:03,795 INFO Stopped by user
