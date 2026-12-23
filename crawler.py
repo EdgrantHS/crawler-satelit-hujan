@@ -44,7 +44,12 @@ def load_config(settings_path, run_start):
 
     paths = cfg["paths"]
     paths["output_csv"] = paths["output_csv"].format(start=run_start)
-    for key in ("locations_file", "output_csv", "log_file"):
+    keys = ["locations_file", "output_csv", "log_file"]
+    corr = cfg.get("correction") or {}
+    if corr.get("enabled"):
+        paths["corrected_csv"] = paths["corrected_csv"].format(start=run_start)
+        keys.append("corrected_csv")
+    for key in keys:
         paths[key] = base / paths[key]  # an absolute path stays absolute
 
     stations = load_yaml(paths["locations_file"])["stations"]
@@ -54,7 +59,34 @@ def load_config(settings_path, run_start):
         if not (-180 <= pos["lon"] <= 180 and -90 <= pos["lat"] <= 90):
             raise ValueError(f"Station {name}: lon/lat out of range: {pos}")
     cfg["stations"] = stations
+
+    if corr.get("enabled"):
+        load_correction(cfg, base)
     return cfg
+
+
+def load_correction(cfg, base):
+    """Load categories.yaml + corrections.yaml into cfg (re-read every crawl)."""
+    corr = cfg["correction"]
+    cat_file = load_yaml(base / corr["categories_file"])
+    cats = sorted(cat_file["categories"], key=lambda c: c["min"])
+    if not cats or cats[0]["min"] != 0:
+        raise ValueError("categories.yaml: the first category must start at min: 0")
+    names = [c["name"] for c in cats]
+    if len(set(names)) != len(names):
+        raise ValueError("categories.yaml: category names must be unique")
+
+    equations = load_yaml(base / corr["equations_file"])["equations"]
+    for station, per_cat in equations.items():
+        unknown = set(per_cat) - set(names)
+        if unknown:
+            raise ValueError(f"corrections.yaml: station {station} has categories not in "
+                             f"categories.yaml: {sorted(unknown)}")
+    cfg["categories"] = cats
+    cfg["no_rain_below_mm"] = float(cat_file.get("no_rain_below_mm", 0.0))
+    cap = cat_file.get("max_corrected_mm")
+    cfg["max_corrected_mm"] = None if cap is None else float(cap)
+    cfg["equations"] = equations
 
 
 def init_earth_engine(project):
@@ -135,8 +167,62 @@ def fetch_day(day, cfg, stations_fc):
     return row
 
 
+# --------------------------------------------------------------- correction
+def classify(x, categories):
+    """Name of the category for satellite value x (categories sorted by min)."""
+    chosen = categories[0]["name"]
+    for c in categories:
+        if x >= c["min"]:
+            chosen = c["name"]
+    return chosen
+
+
+def eval_poly(coefs, x):
+    """coefs highest power first, evaluated with Horner's method."""
+    result = 0.0
+    for c in coefs:
+        result = result * x + float(c)
+    return result
+
+
+def correct_row(row, cfg):
+    """Bias-corrected copy of one satellite row.
+
+    The category comes from the satellite value itself, then that station's
+    equation for the category is applied. Rules:
+      - no data (nodata)            -> nodata
+      - below no_rain_below_mm      -> 0
+      - no equation for the category -> satellite value kept, station listed in
+        `uncorrected_stations`
+      - result above max_corrected_mm -> satellite value kept, also listed
+        (the cubic equations can explode outside the range they were fitted on)
+      - negative result             -> 0
+    """
+    nodata = cfg["crawl"]["nodata"]
+    floor = cfg["no_rain_below_mm"]
+    cap = cfg.get("max_corrected_mm")
+    out = {"date": row["date"], "hours_available": row["hours_available"]}
+    kept = []
+    for name in cfg["stations"]:
+        x = row.get(name, nodata)
+        if x is None or x == nodata:
+            out[name] = nodata
+        elif x < floor:
+            out[name] = 0.0
+        else:
+            coefs = (cfg["equations"].get(name) or {}).get(classify(x, cfg["categories"]))
+            value = None if coefs is None else max(0.0, eval_poly(coefs, x))
+            if value is None or (cap is not None and value > cap):
+                out[name] = x
+                kept.append(name)
+            else:
+                out[name] = round(value, 4)
+    out["uncorrected_stations"] = " ".join(kept)
+    return out
+
+
 # ---------------------------------------------------------------------- csv
-def append_to_csv(rows, station_ids, csv_path):
+def append_to_csv(rows, station_ids, csv_path, crawled_at):
     """Append one new row per fetched date to the wide CSV (atomic write).
 
     Rows are never overwritten: every crawl adds new rows, even when the values
@@ -145,7 +231,6 @@ def append_to_csv(rows, station_ids, csv_path):
     csv_path = Path(csv_path)
     csv_path.parent.mkdir(parents=True, exist_ok=True)
 
-    crawled_at = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")   # local time
     new = pd.DataFrame(rows)
     new.insert(0, "crawled_at", crawled_at)
     if csv_path.exists():
@@ -198,8 +283,23 @@ def crawl_once(cfg):
     if not rows:
         log.info("Nothing to save this round")
         return
-    total = append_to_csv(rows, cfg["stations"].keys(), cfg["paths"]["output_csv"])
+    crawled_at = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")   # local time, same for both files
+    corrected = None
+    if (cfg.get("correction") or {}).get("enabled"):
+        corrected = [correct_row(r, cfg) for r in rows]       # compute before writing anything
+
+    total = append_to_csv(rows, cfg["stations"].keys(), cfg["paths"]["output_csv"], crawled_at)
     log.info("Saved to %s (%d rows in file)", cfg["paths"]["output_csv"], total)
+
+    if corrected is not None:
+        total = append_to_csv(corrected, cfg["stations"].keys(), cfg["paths"]["corrected_csv"], crawled_at)
+        log.info("Corrected values saved to %s (%d rows in file)", cfg["paths"]["corrected_csv"], total)
+        for row in corrected:
+            if row["uncorrected_stations"]:
+                n = len(row["uncorrected_stations"].split())
+                log.warning("%s: %d station(s) had no usable equation (missing, or result above "
+                            "max_corrected_mm), satellite value kept: %s",
+                            row["date"], n, row["uncorrected_stations"])
 
 
 def crawl_with_retry(settings_path, run_start):

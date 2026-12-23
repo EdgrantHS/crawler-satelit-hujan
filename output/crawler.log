@@ -1,24 +1,28 @@
-2026-12-08 11:51:52,202 INFO Crawler started (80 stations)
-2026-12-08 11:51:53,670 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
-2026-12-08 11:51:54,434 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
-2026-12-08 11:51:54,449 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_115148.csv (1 dates in file)
-2026-12-08 11:51:54,449 INFO Next crawl at 2026-12-08 11:52:28
-2026-12-08 11:52:29,816 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
-2026-12-08 11:52:30,622 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
-2026-12-08 11:52:30,639 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_115148.csv (1 dates in file)
-2026-12-08 11:52:30,639 INFO Next crawl at 2026-12-08 11:53:04
-2026-12-08 11:53:04,693 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
-2026-12-08 11:53:06,463 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
-2026-12-08 11:53:06,496 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_115148.csv (1 dates in file)
-2026-12-08 11:53:06,496 INFO Next crawl at 2026-12-08 11:53:40
-2026-12-08 11:53:38,574 INFO Stopped by user
-2026-12-08 13:55:55,697 INFO Crawler started (80 stations)
-2026-12-08 13:55:56,204 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
-2026-12-08 13:55:59,141 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
-2026-12-08 13:55:59,196 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_135552.csv (1 rows in file)
-2026-12-08 13:55:59,196 INFO Next crawl at 2026-12-08 13:56:31
-2026-12-08 13:56:32,106 INFO Latest available image: 2026-12-07 03:00 UTC (2026-12-07 10:00 WIB)
-2026-12-08 13:56:32,899 INFO 2026-12-07: fetched 80 stations, 4 hourly image(s) with data
-2026-12-08 13:56:32,925 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261208_135552.csv (2 rows in file)
-2026-12-08 13:56:32,925 INFO Next crawl at 2026-12-08 13:57:07
-2026-12-08 13:57:03,795 INFO Stopped by user
+2026-12-23 15:20:15,247 INFO Crawler started (80 stations)
+2026-12-23 15:20:17,167 INFO Latest available image: 2026-12-22 03:00 UTC (2026-12-22 10:00 WIB)
+2026-12-23 15:20:19,171 INFO 2026-12-09: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:20,173 INFO 2026-12-10: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:23,151 INFO 2026-12-11: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:26,222 INFO 2026-12-12: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:28,326 INFO 2026-12-13: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:29,371 INFO 2026-12-14: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:30,373 INFO 2026-12-15: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:32,356 INFO 2026-12-16: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:33,368 INFO 2026-12-17: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:34,497 INFO 2026-12-18: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:35,651 INFO 2026-12-19: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:36,692 INFO 2026-12-20: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:37,886 INFO 2026-12-21: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:39,884 INFO 2026-12-22: fetched 80 stations, 4 hourly image(s) with data
+2026-12-23 15:20:39,915 INFO Saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_20261223_152010.csv (14 rows in file)
+2026-12-23 15:20:39,932 INFO Corrected values saved to C:\Users\edgra\Amamya\02_University\90_Others\pjt\output\gsmap_daily_corrected_20261223_152010.csv (14 rows in file)
+2026-12-23 15:20:39,933 INFO Next crawl at 2026-12-23 15:20:51
+2026-12-23 15:20:52,925 INFO Latest available image: 2026-12-22 03:00 UTC (2026-12-22 10:00 WIB)
+2026-12-23 15:20:53,734 INFO 2026-12-09: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:55,564 INFO 2026-12-10: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:56,348 INFO 2026-12-11: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:57,133 INFO 2026-12-12: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:57,944 INFO 2026-12-13: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:20:59,701 INFO 2026-12-14: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:21:00,429 INFO 2026-12-15: fetched 80 stations, 24 hourly image(s) with data
+2026-12-23 15:21:01,772 INFO Stopped by user

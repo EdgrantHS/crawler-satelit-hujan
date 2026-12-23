@@ -1,0 +1,23 @@
+# Rain categories used to choose which correction equation to apply.
+# Edit the numbers freely; this file is re-read before every crawl.
+#
+# A satellite daily value x (mm/day) falls in the LAST category whose `min` is
+# less than or equal to x. Keep the list in increasing order of `min`, with the
+# first one at 0. Names must match the category names in corrections.yaml.
+categories:
+  - {name: Sangat Ringan, min: 0}
+  - {name: Ringan,        min: 5}
+  - {name: Sedang,        min: 20}
+  - {name: Lebat,         min: 50}
+  - {name: Sangat Lebat,  min: 100}
+
+# Satellite values below this (mm/day) are treated as "no rain" and the corrected
+# value is 0. The equations were fitted only on days with satellite rain of at
+# least 0.1 mm, so applying them to ~0 would add a false rain amount.
+no_rain_below_mm: 0.1
+
+# Safety cap (mm/day). If an equation gives more than this, the satellite value is
+# kept instead and the station is listed in `uncorrected_stations`. The cubic
+# equations can give absurd numbers (even >100000 mm) for very high satellite
+# values, which have few training days. Remove this line to turn the cap off.
+max_corrected_mm: 300
